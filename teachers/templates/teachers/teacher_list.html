@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Enseignants · School Manager{% endblock %}
+
+{% block content %}
+    <h1>Enseignants</h1>
+    <p><a href="{% url 'teachers:create' %}">+ Ajouter un enseignant</a></p>
+    <p class="summary">{{ teachers|length }} enseignant{{ teachers|length|pluralize }}</p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Prénom</th>
+                    <th>Nom</th>
+                    <th>Matière</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for teacher in teachers %}
+                    <tr>
+                        <td>{{ teacher.first_name }}</td>
+                        <td>{{ teacher.last_name|upper }}</td>
+                        <td>{{ teacher.subject }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="3" class="empty-state">Aucun enseignant enregistré.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

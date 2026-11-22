@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil · School Manager{% endblock %}
+
+{% block content %}
+    <section class="welcome">
+        <p class="eyebrow">Gestion scolaire</p>
+        <h1>Bienvenue dans School Manager</h1>
+        <p>L'application de gestion de notre école.</p>
+        <p>Établissement : <strong>{{ school_name }}</strong></p>
+        <p>Nombre de classes : {{ nb_classes }}</p>
+        <a class="button" href="{% url 'student_list' %}">Voir la liste des étudiants</a>
+    </section>
+{% endblock %}
