@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dcecff"/><stop offset="1" stop-color="#f8fbff"/></linearGradient></defs>
+  <rect width="640" height="400" fill="url(#sky)"/>
+  <circle cx="520" cy="82" r="36" fill="#ffd166"/>
+  <path d="M0 300 145 222l118 78 132-105 245 105v100H0Z" fill="#b9d8bd"/>
+  <path d="M95 185h450v172H95z" rx="8" fill="#fff"/>
+  <path d="M75 186 320 82l245 104Z" fill="#173d73"/>
+  <path d="M290 254h60v103h-60z" fill="#d03445"/>
+  <g fill="#dcecff"><path d="M130 218h64v55h-64z"/><path d="M220 218h54v55h-54z"/><path d="M366 218h54v55h-54z"/><path d="M446 218h64v55h-64z"/></g>
+  <g fill="#2862a8"><path d="M137 225h50v4h-50zM137 238h50v4h-50zM137 251h50v4h-50z"/><path d="M227 225h40v4h-40zM227 238h40v4h-40zM227 251h40v4h-40z"/><path d="M373 225h40v4h-40zM373 238h40v4h-40zM373 251h40v4h-40z"/><path d="M453 225h50v4h-50zM453 238h50v4h-50zM453 251h50v4h-50z"/></g>
+  <path d="M0 357h640v43H0z" fill="#2862a8"/>
+  <text x="320" y="387" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="18" font-weight="700">SCHOOL MANAGER</text>
+</svg>

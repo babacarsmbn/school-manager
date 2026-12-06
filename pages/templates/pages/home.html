@@ -10,6 +10,8 @@
         <p>Établissement : <strong>{{ school_name }}</strong></p>
         <p>{{ nb_students }} étudiant{{ nb_students|pluralize }}</p>
         <p>dont {{ nb_active }} actif{{ nb_active|pluralize }}</p>
-        <a class="button" href="{% url 'students:list' %}">Voir la liste des étudiants</a>
+        {% if perms.students.view_student %}
+            <a class="button" href="{% url 'students:list' %}">Voir la liste des étudiants</a>
+        {% endif %}
     </section>
 {% endblock %}

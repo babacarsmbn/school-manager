@@ -1,4 +1,6 @@
 from django.contrib import admin
+from django.conf import settings
+from django.conf.urls.static import static
 from django.urls import include, path
 
 from pages.views import about, home
@@ -13,7 +15,11 @@ urlpatterns = [
     path("students/classe/<str:classe>/", students_by_class, name="students_by_class"),
     path("students/<int:id>/", student_detail, name="student_detail"),
     path("teachers/", teacher_list, name="teacher_list"),
+    path("accounts/", include("accounts.urls")),
     path("", include("pages.urls")),
     path("students/", include("students.urls")),
     path("teachers/", include("teachers.urls")),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

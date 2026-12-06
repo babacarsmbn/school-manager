@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Connexion à School Manager</h1>
+<form method="post">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <label for="username">Nom d'utilisateur</label>
+    <input id="username" name="username" required>
+<br>
+    <label for="password">Mot de passe</label>
+    <input id="password" name="password" type="password" required>
+<br>
+    <button type="submit">Se connecter</button>
+</form>
+{% endblock %}

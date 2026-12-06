@@ -1,8 +1,11 @@
 from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
 
-from students.models import Student
+from .models import GalleryImage
+from students.models import Grade, Student
 
 
+@login_required
 def home(request):
     context = {
         "school_name": "Ya Seynabou School",
@@ -14,3 +17,24 @@ def home(request):
 
 def about(request):
     return render(request, "pages/about.html")
+
+
+def gallery(request):
+    return render(
+        request,
+        "pages/gallery.html",
+        {"gallery_images": GalleryImage.objects.all()},
+    )
+
+
+@login_required
+def my_grades(request):
+    student = Student.objects.filter(
+        email__iexact=request.user.get_username()
+    ).first()
+    grades = Grade.objects.filter(student=student) if student else Grade.objects.none()
+    return render(
+        request,
+        "pages/my_grades.html",
+        {"student": student, "grades": grades},
+    )

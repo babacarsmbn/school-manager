@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Galerie · School Manager{% endblock %}
+
+{% block content %}
+    <section class="gallery-intro">
+        <p class="eyebrow">La vie de l'école</p>
+        <h1>Galerie de l'école</h1>
+        <p>Retrouvez les photos de l’établissement et de ses activités.</p>
+        {% if perms.pages.add_galleryimage %}
+            <a class="button" href="{% url 'admin:pages_galleryimage_add' %}">Ajouter une image</a>
+        {% endif %}
+    </section>
+    <div class="gallery-grid">
+        <figure class="gallery-card">
+            <img src="{% static 'students/gallery/jean-mermoz.jpg' %}" alt="Bâtiment scolaire et cour de l’école Jean Mermoz">
+            <figcaption><strong>Façade principale</strong></figcaption>
+        </figure>
+        <figure class="gallery-card">
+            <img src="{% static 'students/gallery/jacques-majorelle.jpg' %}" alt="Bâtiment et cour de l’école Jacques Majorelle">
+            <figcaption><strong>Cours de récréation</strong></figcaption>
+        </figure>
+        <figure class="gallery-card">
+            <img src="{% static 'students/gallery/salles-de-cours-modernes.jpg' %}" alt="Salle de classe moderne avec tableau et bureaux">
+            <figcaption><strong>Salle de cours moderne</strong></figcaption>
+        </figure>
+        {% for gallery_image in gallery_images %}
+            <figure class="gallery-card">
+                <img src="{{ gallery_image.image.url }}" alt="{{ gallery_image.alt_text|default:gallery_image.title }}">
+                <figcaption><strong>{{ gallery_image.title }}</strong></figcaption>
+            </figure>
+        {% endfor %}
+    </div>
+{% endblock %}

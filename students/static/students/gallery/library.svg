@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img">
+  <rect width="640" height="400" fill="#eaf3f8"/>
+  <path d="M0 0h640v285H0z" fill="#f8fbff"/>
+  <path d="M72 54h496v232H72z" rx="12" fill="#173d73"/>
+  <path d="M90 73h460v195H90z" fill="#dcecff"/>
+  <g><path d="M115 96h112v76H115z" fill="#d03445"/><path d="M232 96h112v76H232z" fill="#2862a8"/><path d="M349 96h112v76H349z" fill="#e2aa4f"/><path d="M466 96h66v76h-66z" fill="#43836d"/></g>
+  <g fill="#fff"><path d="M126 105h10v58h-10zm18 0h10v58h-10zm18 0h10v58h-10zm18 0h10v58h-10z"/><path d="M244 105h10v58h-10zm18 0h10v58h-10zm18 0h10v58h-10zm18 0h10v58h-10z"/><path d="M362 105h10v58h-10zm18 0h10v58h-10zm18 0h10v58h-10zm18 0h10v58h-10z"/></g>
+  <path d="M76 292h488v32H76z" fill="#d7a977"/>
+  <path d="M108 324h424v26H108z" fill="#b57b4b"/>
+  <path d="M0 350h640v50H0z" fill="#b9d8bd"/>
+  <text x="320" y="383" text-anchor="middle" fill="#173d73" font-family="Arial,sans-serif" font-size="20" font-weight="700">LIRE · ÉTUDIER · DÉCOUVRIR</text>
+</svg>

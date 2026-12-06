@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}School Manager{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'students/style.css' %}">
+    <script src="{% static 'students/app.js' %}" defer></script>
 </head>
 <body>
     <header>
@@ -18,11 +19,27 @@
             {% url 'students:list' as students_url %}
             {% url 'teachers:list' as teachers_url %}
             {% url 'pages:about' as about_url %}
+            {% url 'pages:gallery' as gallery_url %}
 
             <a href="{{ home_url }}" {% if request.path == home_url %}class="active"{% endif %}>Accueil</a>
-            <a href="{{ students_url }}" {% if request.path == students_url or request.resolver_match.url_name == 'student_detail' or request.resolver_match.url_name == 'students_by_class' or request.resolver_match.url_name == 'by_class' or request.resolver_match.url_name == 'detail' %}class="active"{% endif %}>Étudiants</a>
-            <a href="{{ teachers_url }}" {% if request.path == teachers_url %}class="active"{% endif %}>Enseignants</a>
+            {% if perms.students.view_student %}
+                <a href="{{ students_url }}" {% if request.path == students_url or request.resolver_match.url_name == 'student_detail' or request.resolver_match.url_name == 'students_by_class' or request.resolver_match.url_name == 'by_class' or request.resolver_match.url_name == 'detail' %}class="active"{% endif %}>Étudiants</a>
+            {% endif %}
+            {% if perms.teachers.view_teacher %}
+                <a href="{{ teachers_url }}" {% if request.path == teachers_url %}class="active"{% endif %}>Enseignants</a>
+            {% endif %}
+            <a href="{{ gallery_url }}" {% if request.path == gallery_url %}class="active"{% endif %}>Galerie</a>
             <a href="{{ about_url }}" {% if request.path == about_url %}class="active"{% endif %}>À propos</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'pages:my_grades' %}" {% if request.resolver_match.url_name == 'my_grades' %}class="active"{% endif %}>Consulter ma note</a>
+                <span>Bonjour {{ user.username }}</span>
+                <form method="post" action="{% url 'accounts:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Se déconnecter</button>
+                </form>
+            {% else %}
+                <a href="{% url 'accounts:login' %}">Se connecter</a>
+            {% endif %}
         </nav>
     </header>
 

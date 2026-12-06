@@ -16,8 +16,12 @@
         </div>
     </dl>
     <p>
-        <a href="{% url 'students:update' student.id %}">Modifier</a>
-        ·
-        <a href="{% url 'students:delete' student.id %}">Supprimer</a>
+        {% if perms.students.change_student %}
+            <a href="{% url 'students:update' student.id %}" class="js-confirm">Modifier</a>
+        {% endif %}
+        {% if perms.students.delete_student %}
+            {% if perms.students.change_student %}·{% endif %}
+            <a href="{% url 'students:delete' student.id %}" class="js-delete">Supprimer</a>
+        {% endif %}
     </p>
 {% endblock %}

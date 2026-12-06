@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img">
+  <rect width="640" height="400" fill="#fff6e8"/>
+  <path d="M0 0h640v276H0z" fill="#f3eadc"/>
+  <path d="M74 54h492v170H74z" rx="12" fill="#173d73"/>
+  <path d="M91 70h458v136H91z" fill="#dcecff"/>
+  <path d="M116 95h408v5H116zm0 28h300v5H116zm0 28h366v5H116z" fill="#8caed5"/>
+  <path d="M0 282h640v118H0z" fill="#d7a977"/>
+  <g fill="#b57b4b"><path d="m75 263 110 0-23 84h-97z"/><path d="m278 263 110 0-23 84h-97z"/><path d="m481 263 110 0-23 84h-97z"/></g>
+  <g fill="#2862a8"><circle cx="130" cy="235" r="26"/><circle cx="333" cy="235" r="26"/><circle cx="536" cy="235" r="26"/></g>
+  <g fill="#d03445"><path d="M110 258h40v35h-40z"/><path d="M313 258h40v35h-40z"/><path d="M516 258h40v35h-40z"/></g>
+  <text x="320" y="378" text-anchor="middle" fill="#173d73" font-family="Arial,sans-serif" font-size="22" font-weight="700">APPRENDRE ENSEMBLE</text>
+</svg>

@@ -15,6 +15,10 @@
             </div>
         {% endfor %}
         <button type="submit">Enregistrer</button>
-        <a href="{% url 'teachers:list' %}">Annuler</a>
+        {% if teacher %}
+            <a href="{% url 'teachers:list' %}">Annuler</a>
+        {% else %}
+            <a href="{% url 'teachers:list' %}">Annuler</a>
+        {% endif %}
     </form>
 {% endblock %}

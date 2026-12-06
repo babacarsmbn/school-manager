@@ -10,7 +10,11 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+import django
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -19,13 +23,28 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-56$bv@@m(^v48fc)y)ll09xmt+5v-32d&0y8jbb!+v5#i1elf!'
+DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() in {
+    "1", "true", "yes", "on",
+}
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured(
+            "Set DJANGO_SECRET_KEY when DJANGO_DEBUG is disabled."
+        )
+    SECRET_KEY = "django-insecure-local-development-only"
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'testserver']
+default_hosts = "localhost,127.0.0.1,testserver" if DEBUG else ""
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", default_hosts).split(",")
+    if host.strip()
+]
+if not DEBUG and not ALLOWED_HOSTS:
+    raise ImproperlyConfigured(
+        "Set DJANGO_ALLOWED_HOSTS when DJANGO_DEBUG is disabled."
+    )
 
 
 # Application definition
@@ -40,6 +59,7 @@ INSTALLED_APPS = [
     'pages',
     'students',
     'teachers',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -119,12 +139,70 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+LOGIN_URL = 'accounts:login'
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
+mailer_config = {
+    "BACKEND": (
+        "django.core.mail.backends.console.EmailBackend"
+        if DEBUG
+        else "django.core.mail.backends.smtp.EmailBackend"
+    ),
 }
+
+if not DEBUG:
+    email_host = os.environ.get("DJANGO_EMAIL_HOST")
+    if not email_host:
+        raise ImproperlyConfigured(
+            "Set DJANGO_EMAIL_HOST when DJANGO_DEBUG is disabled."
+        )
+
+    email_port = int(os.environ.get("DJANGO_EMAIL_PORT", "587"))
+    email_username = os.environ.get("DJANGO_EMAIL_USER", "")
+    email_password = os.environ.get("DJANGO_EMAIL_PASSWORD", "")
+    email_use_tls = os.environ.get("DJANGO_EMAIL_USE_TLS", "true").lower() in {
+        "1", "true", "yes", "on",
+    }
+
+    mailer_config.update(
+        {
+            "HOST": email_host,
+            "PORT": email_port,
+            "USERNAME": email_username,
+            "PASSWORD": email_password,
+            "USE_TLS": email_use_tls,
+        }
+    )
+
+if django.VERSION >= (6, 1):
+    MAILERS = {"default": mailer_config}
+else:
+    EMAIL_BACKEND = mailer_config["BACKEND"]
+    if not DEBUG:
+        EMAIL_HOST = mailer_config["HOST"]
+        EMAIL_PORT = mailer_config["PORT"]
+        EMAIL_HOST_USER = mailer_config["USERNAME"]
+        EMAIL_HOST_PASSWORD = mailer_config["PASSWORD"]
+        EMAIL_USE_TLS = mailer_config["USE_TLS"]
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    hsts_seconds = os.environ.get("DJANGO_SECURE_HSTS_SECONDS")
+    if hsts_seconds:
+        SECURE_HSTS_SECONDS = int(hsts_seconds)
+    if os.environ.get("DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS", "").lower() in {
+        "1", "true", "yes", "on",
+    }:
+        SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    if os.environ.get("DJANGO_SECURE_HSTS_PRELOAD", "").lower() in {
+        "1", "true", "yes", "on",
+    }:
+        SECURE_HSTS_PRELOAD = True
